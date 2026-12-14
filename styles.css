@@ -1,0 +1,328 @@
+:root {
+    --banner-oscuro: #081c13;
+    --banner-medio: #0f3b26;
+    --banner-acento: #175c3c;
+    --verde-policial: #0d3b24;
+    --verde-policial-oscuro: #072416;
+    --verde-bloque: #0c3320;
+    --verde-bloque-oscuro: #082416;
+    --oro: #f4c430;
+    --dorado-borde: #d4a72c;
+    --dorado-claro: #f5d77f;
+    --blanco: #ffffff;
+    --fondo: #f4f6f8;
+    --superficie: #ffffff;
+    --tinta: #090d16;
+    --borde: #e5e7eb;
+    --sombra: 0 18px 40px rgba(9, 13, 22, 0.08);
+    --sombra-hover: 0 24px 52px rgba(9, 13, 22, 0.14);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-style: normal;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--fondo);
+    color: var(--tinta);
+    line-height: 1.4;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Banner superior elegante */
+.banner-superior {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, var(--banner-oscuro) 0%, var(--banner-medio) 58%, var(--banner-acento) 100%);
+    color: var(--blanco);
+    padding: 2.6rem 1.5rem;
+    border-bottom: 4px solid var(--dorado-borde);
+    box-shadow: 0 14px 34px rgba(8, 28, 19, 0.22);
+}
+
+.banner-resplandor {
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(circle at 20% 50%, rgba(245, 215, 127, 0.14), transparent 45%),
+        radial-gradient(circle at 85% 30%, rgba(255, 255, 255, 0.08), transparent 40%);
+    pointer-events: none;
+}
+
+.banner-contenido {
+    position: relative;
+    z-index: 1;
+    max-width: 1140px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2.1rem;
+}
+
+.banner-logo {
+    width: 152px;
+    height: 168px;
+    object-fit: contain;
+    flex-shrink: 0;
+    filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.35));
+}
+
+.banner-textos {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.nivel-1 {
+    font-size: clamp(0.82rem, 1.3vw, 1rem);
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--dorado-claro);
+    line-height: 1.3;
+}
+
+.nivel-2 {
+    margin-top: 0.35rem;
+    font-size: clamp(2rem, 4.2vw, 3.2rem);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    text-transform: uppercase;
+    color: var(--blanco);
+    line-height: 1.08;
+    text-shadow: 0 3px 14px rgba(0, 0, 0, 0.28);
+}
+
+.nivel-3 {
+    margin-top: 0.5rem;
+    font-size: clamp(1rem, 1.6vw, 1.25rem);
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: rgba(255, 255, 255, 0.9);
+    line-height: 1.2;
+}
+
+/* Grid de tarjetas idénticas */
+.listas-wrap {
+    padding: 2.5rem 1.5rem 3.5rem;
+    flex: 1;
+}
+
+.listas-grid {
+    max-width: 1420px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+    align-items: stretch;
+}
+
+.card {
+    background-color: var(--superficie);
+    border: 1px solid var(--borde);
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: var(--sombra);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--sombra-hover);
+}
+
+/* Foto grande arriba */
+.card-hero-foto {
+    position: relative;
+    height: 320px;
+    width: 100%;
+    overflow: hidden;
+    background-color: #e2e8f0;
+    flex-shrink: 0;
+}
+
+.foto-grande {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 15%;
+    display: block;
+}
+
+/* Barra verde policial a todo el ancho, pegada justo debajo de la foto */
+.barra-lista {
+    width: 100%;
+    background: linear-gradient(90deg, var(--verde-policial-oscuro) 0%, var(--verde-policial) 50%, var(--verde-policial-oscuro) 100%);
+    padding: 0.55rem 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.barra-lista-texto {
+    font-family: Calibri, 'Candara', 'Segoe UI', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--blanco);
+    line-height: 1;
+}
+
+/* Un solo bloque verde sobrio con distribución equilibrada hasta el final */
+.bloque-unico-nomina {
+    margin: 1.15rem 1.25rem 1.35rem;
+    background: linear-gradient(180deg, var(--verde-bloque) 0%, var(--verde-bloque-oscuro) 100%);
+    border: 1.5px solid rgba(212, 167, 44, 0.72);
+    border-radius: 16px;
+    padding: 1.15rem 1.15rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    flex: 1;
+    box-shadow: inset 0 0 0 1px rgba(245, 215, 127, 0.14);
+}
+
+.fila-presidente {
+    text-align: center;
+    padding-bottom: 0.9rem;
+    border-bottom: 1px solid rgba(212, 167, 44, 0.42);
+}
+
+.etiqueta-pres {
+    display: inline-block;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--dorado-claro);
+    line-height: 1.25;
+}
+
+.nombre-presidente-altas {
+    margin-top: 0.28rem;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 1.12rem;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: var(--blanco);
+    line-height: 1.3;
+}
+
+.fila-cargo {
+    padding: 0.65rem 0.25rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 0.22rem;
+}
+
+.etiqueta-cargo {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--dorado-claro);
+    line-height: 1.25;
+}
+
+.nombre-integrante {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--blanco);
+    line-height: 1.35;
+}
+
+.fila-vocales {
+    padding: 0.7rem 0.25rem 0.15rem;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+}
+
+.lista-vocales {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.48rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--blanco);
+}
+
+.lista-vocales li {
+    line-height: 1.4;
+}
+
+.nota-extranjero {
+    display: block;
+    margin-top: 0.14rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--dorado-claro);
+    line-height: 1.3;
+}
+
+/* Footer */
+.footer {
+    background-color: var(--banner-oscuro);
+    color: rgba(255, 255, 255, 0.78);
+    padding: 1.15rem 1.5rem;
+    font-size: 0.85rem;
+    border-top: 2px solid rgba(212, 167, 44, 0.35);
+}
+
+.footer-inner {
+    max-width: 1420px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.7rem;
+}
+
+.footer-logo {
+    width: 24px;
+    height: 28px;
+    object-fit: contain;
+}
+
+@media (max-width: 1120px) {
+    .listas-grid {
+        grid-template-columns: 1fr;
+        max-width: 660px;
+    }
+}
+
+@media (max-width: 640px) {
+    .banner-contenido {
+        flex-direction: column;
+        text-align: center;
+        gap: 1.25rem;
+    }
+
+    .banner-logo {
+        width: 120px;
+        height: 134px;
+    }
+}
