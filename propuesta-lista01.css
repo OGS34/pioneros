@@ -1,0 +1,726 @@
+:root {
+    --banner-oscuro: #081c13;
+    --banner-medio: #0f3b26;
+    --banner-acento: #175c3c;
+    --verde-policial: #0d3b24;
+    --verde-policial-oscuro: #072416;
+    --verde-bloque: #0c3320;
+    --verde-bloque-oscuro: #082416;
+    --verde-fosforescente: #29ed22;
+    --guinda: #a61c3c;
+    --guinda-oscuro: #82132d;
+    --oro: #f4c430;
+    --dorado-borde: #d4a72c;
+    --dorado-claro: #f5d77f;
+    --mostaza-compromisos: #d6c788;
+    --mostaza-ejes: #E4D582;
+    --mostaza-cronograma: #c69238;
+    --blanco: #ffffff;
+    --fondo: #f4f6f8;
+    --superficie: #ffffff;
+    --tinta: #090d16;
+    --borde: #e5e7eb;
+    --sombra: 0 18px 40px rgba(9, 13, 22, 0.08);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--fondo);
+    color: var(--tinta);
+    line-height: 1.4;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Banner superior */
+.banner-superior {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, var(--banner-oscuro) 0%, var(--banner-medio) 58%, var(--banner-acento) 100%);
+    color: var(--blanco);
+    padding: 2.6rem 1.5rem;
+    border-bottom: 4px solid var(--dorado-borde);
+    box-shadow: 0 14px 34px rgba(8, 28, 19, 0.22);
+}
+
+.banner-resplandor {
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(circle at 20% 50%, rgba(245, 215, 127, 0.14), transparent 45%),
+        radial-gradient(circle at 85% 30%, rgba(255, 255, 255, 0.08), transparent 40%);
+    pointer-events: none;
+}
+
+/* Logo y textos centrados en su posición original */
+.banner-contenido {
+    position: relative;
+    z-index: 1;
+    max-width: 1140px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2.1rem;
+}
+
+.banner-logo {
+    width: 152px;
+    height: 168px;
+    object-fit: contain;
+    flex-shrink: 0;
+    filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.35));
+}
+
+.banner-textos {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.nivel-1 {
+    font-size: clamp(0.82rem, 1.3vw, 1rem);
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--dorado-claro);
+    line-height: 1.3;
+}
+
+.nivel-2 {
+    margin-top: 0.35rem;
+    font-size: clamp(2rem, 4.2vw, 3.2rem);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    text-transform: uppercase;
+    color: var(--blanco);
+    line-height: 1.08;
+    text-shadow: 0 3px 14px rgba(0, 0, 0, 0.28);
+}
+
+.nivel-3 {
+    margin-top: 0.5rem;
+    font-size: clamp(1rem, 1.6vw, 1.25rem);
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: rgba(255, 255, 255, 0.9);
+    line-height: 1.2;
+}
+
+/* Botón Ver Publicidad posicionado a la derecha sin desplazar el logo */
+.banner-accion-publicidad {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+.btn-ver-publicidad {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.78rem 1.55rem;
+    border-radius: 999px;
+    border: 1.5px solid var(--dorado-claro);
+    background: linear-gradient(135deg, var(--dorado-claro) 0%, var(--oro) 55%, var(--dorado-borde) 100%);
+    color: var(--banner-oscuro);
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 0.84rem;
+    font-weight: 800;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    cursor: pointer;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.34);
+    transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-ver-publicidad:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.06);
+    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.42);
+}
+
+.btn-ver-publicidad:active {
+    transform: translateY(0);
+}
+
+/* Contenedor principal de la propuesta */
+.propuesta-main {
+    flex: 1;
+    max-width: 1320px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 2.2rem 1.5rem 3.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.encabezado-propuesta-lista {
+    width: 100%;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+}
+
+.titulo-lista-01 {
+    font-size: clamp(2.5rem, 5vw, 3.8rem);
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--guinda);
+    line-height: 1;
+    text-align: center;
+}
+
+.lema-lista-01 {
+    margin-top: 0.08rem;
+    font-size: clamp(0.84rem, 1.25vw, 0.98rem);
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--verde-policial);
+    line-height: 1.15;
+    text-align: center;
+}
+
+.texto-intro-calibri {
+    width: 100%;
+    max-width: 920px;
+    margin: 0.48rem auto 0;
+    text-align: center;
+    font-family: Calibri, 'Candara', 'Segoe UI', sans-serif;
+    font-style: italic;
+    font-size: 1.06rem;
+    line-height: 1.35;
+    color: var(--tinta);
+}
+
+.bloque-unico-propuesta {
+    background-color: var(--superficie);
+    border: 1px solid var(--borde);
+    padding: 2.1rem 1.85rem;
+    box-shadow: var(--sombra);
+    display: flex;
+    flex-direction: column;
+    gap: 1.35rem;
+}
+
+/* Bloque 1: Nuestros Tres Compromisos de Gestión (#d6c788) */
+.bloque-tres-compromisos {
+    background-color: var(--mostaza-compromisos);
+    border: none;
+    border-radius: 0;
+}
+
+/* Bloque 2: Ejes Estratégicos de Gestión (#E4D582 pegado al bloque 1) */
+.seccion-plan-estrategico {
+    margin-top: -2rem;
+    background-color: var(--mostaza-ejes);
+    border: none;
+    border-radius: 0;
+    gap: 1.4rem;
+    padding: 2.2rem 1.85rem;
+}
+
+/* Bloque 3: Cronograma de Ejecución */
+.seccion-cronograma {
+    margin-top: -2rem;
+    background-color: var(--mostaza-cronograma);
+    border: none;
+    border-radius: 0;
+    gap: 1.4rem;
+    padding: 2.2rem 1.85rem;
+}
+
+.encabezado-seccion-centrado {
+    width: 100%;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+}
+
+.bloque-kicker {
+    text-align: center;
+    font-size: clamp(0.84rem, 1.25vw, 0.98rem);
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--verde-policial);
+    line-height: 1.1;
+}
+
+.bloque-titulo-principal {
+    margin-top: 0.18rem;
+    text-align: center;
+    font-size: clamp(1.45rem, 2.5vw, 1.95rem);
+    font-weight: 800;
+    color: var(--verde-policial);
+    line-height: 1.2;
+}
+
+.bloque-descripcion {
+    width: 100%;
+    max-width: 920px;
+    margin: 0.48rem auto 0;
+    text-align: center;
+    font-family: Calibri, 'Candara', 'Segoe UI', sans-serif;
+    font-style: italic;
+    font-size: 1.06rem;
+    line-height: 1.35;
+    color: var(--tinta);
+}
+
+.compromisos-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+}
+
+.compromiso-card {
+    background-color: var(--superficie);
+    border: 1px solid var(--borde);
+    border-top: 4px solid var(--dorado-borde);
+    border-radius: 16px;
+    padding: 1.35rem;
+}
+
+.compromiso-num {
+    display: block;
+    font-size: clamp(2rem, 3.2vw, 2.6rem);
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    color: var(--guinda);
+    line-height: 1.05;
+    margin-bottom: 0.45rem;
+}
+
+.compromiso-card h3 {
+    font-size: 1.14rem;
+    font-weight: 800;
+    color: var(--verde-policial);
+    margin-bottom: 0.45rem;
+}
+
+.compromiso-card p {
+    font-size: 0.94rem;
+    color: #374151;
+    line-height: 1.55;
+}
+
+/* Tres ejes al costado y alineados en bloques verdes */
+.ejes-grid-alineados {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.35rem;
+    align-items: stretch;
+    margin-top: 0.35rem;
+}
+
+.eje-bloque-verde {
+    background: linear-gradient(180deg, var(--verde-bloque) 0%, var(--verde-bloque-oscuro) 100%);
+    border: 1.5px solid rgba(212, 167, 44, 0.72);
+    border-radius: 22px;
+    padding: 1.5rem 1.4rem;
+    color: var(--blanco);
+    display: flex;
+    flex-direction: column;
+    box-shadow: inset 0 0 0 1px rgba(245, 215, 127, 0.14);
+}
+
+.eje-encabezado-centrado {
+    text-align: center;
+    margin-bottom: 0.85rem;
+}
+
+.eje-codigo {
+    display: block;
+    font-size: clamp(1.95rem, 2.7vw, 2.45rem);
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--blanco);
+    line-height: 1.1;
+    margin-bottom: 0.55rem;
+    text-align: center;
+}
+
+.eje-bloque-verde h3 {
+    font-size: 1.08rem;
+    font-weight: 800;
+    line-height: 1.45;
+    color: var(--verde-fosforescente);
+    text-align: center;
+}
+
+.eje-objetivo {
+    font-size: 0.92rem;
+    font-style: italic;
+    line-height: 1.65;
+    color: var(--blanco);
+    margin-bottom: 0.95rem;
+}
+
+.eje-lista {
+    list-style: disc;
+    padding-left: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    font-size: 0.85rem;
+    color: var(--blanco);
+    line-height: 1.65;
+    flex: 1;
+}
+
+.eje-lista li {
+    padding-left: 0.25rem;
+}
+
+/* Tabla de cronograma */
+.tabla-wrap {
+    border: 1px solid #cbd5e1;
+    border-radius: 0;
+    overflow: hidden;
+    background-color: var(--blanco);
+}
+
+.tabla-cronograma {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.tabla-cronograma thead {
+    background: linear-gradient(90deg, var(--verde-policial-oscuro) 0%, var(--verde-policial) 50%, var(--verde-policial-oscuro) 100%);
+    color: var(--blanco);
+}
+
+.tabla-cronograma th {
+    padding: 0.95rem 1.15rem;
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--dorado-claro);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    line-height: 1.35;
+}
+
+.tabla-cronograma td {
+    padding: 0.95rem 1.15rem;
+    font-size: 0.93rem;
+    color: var(--tinta);
+    border: 1px solid #cbd5e1;
+    vertical-align: top;
+    line-height: 1.5;
+}
+
+.tabla-cronograma tbody tr:nth-child(even) {
+    background-color: #f8fafc;
+}
+
+.tabla-cronograma tbody tr:hover {
+    background-color: rgba(214, 199, 136, 0.22);
+}
+
+/* Cierre sin fondo */
+.propuesta-cierre-sin-fondo {
+    padding: 0.2rem 1rem 0.5rem;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.55rem;
+}
+
+.propuesta-cita-final {
+    max-width: 980px;
+    font-family: Calibri, 'Candara', 'Segoe UI', sans-serif;
+    font-style: italic;
+    font-size: 1.48rem;
+    font-weight: 700;
+    line-height: 1.32;
+    color: var(--verde-policial);
+}
+
+.propuesta-arenga {
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: var(--verde-policial);
+    line-height: 1.45;
+}
+
+.propuesta-barra-inferior {
+    margin-top: 0.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-retorno {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.78rem 1.6rem;
+    border-radius: 10px;
+    background-color: var(--guinda);
+    color: var(--blanco);
+    border: 1px solid var(--guinda-oscuro);
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.btn-retorno:hover {
+    transform: translateY(-2px);
+    background-color: var(--guinda-oscuro);
+}
+
+/* Popup / Modal Responsive */
+.modal-publicidad-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background-color: rgba(4, 15, 10, 0.84);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    animation: fadeInModal 0.2s ease-out;
+}
+
+.modal-publicidad-overlay[hidden] {
+    display: none;
+}
+
+.modal-publicidad-caja {
+    width: 100%;
+    max-width: 780px;
+    max-height: 90dvh;
+    background-color: var(--blanco);
+    border: 2px solid var(--dorado-borde);
+    border-radius: 18px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+}
+
+.modal-publicidad-cabecera {
+    background: linear-gradient(90deg, var(--banner-oscuro) 0%, var(--banner-medio) 100%);
+    color: var(--blanco);
+    padding: 0.85rem 1.15rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    border-bottom: 2px solid var(--dorado-borde);
+    flex-shrink: 0;
+}
+
+.modal-publicidad-cabecera h2 {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: clamp(0.85rem, 2.2vw, 1.05rem);
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--dorado-claro);
+    line-height: 1.25;
+}
+
+.modal-publicidad-cerrar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(245, 215, 127, 0.65);
+    background-color: rgba(255, 255, 255, 0.1);
+    color: var(--blanco);
+    font-size: 1.45rem;
+    font-weight: 700;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.modal-publicidad-cerrar:hover {
+    background-color: var(--guinda);
+    transform: scale(1.06);
+}
+
+.modal-publicidad-cuerpo {
+    padding: 0.85rem;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: #0b1912;
+}
+
+.modal-publicidad-img {
+    width: 100%;
+    height: auto;
+    max-height: calc(90dvh - 82px);
+    object-fit: contain;
+    border-radius: 10px;
+    display: block;
+}
+
+@keyframes fadeInModal {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* Footer */
+.footer {
+    background-color: var(--banner-oscuro);
+    color: rgba(255, 255, 255, 0.78);
+    padding: 1.15rem 1.5rem;
+    font-size: 0.85rem;
+    border-top: 2px solid rgba(212, 167, 44, 0.35);
+}
+
+.footer-inner {
+    max-width: 1420px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.7rem;
+}
+
+.footer-logo {
+    width: 24px;
+    height: 28px;
+    object-fit: contain;
+}
+
+/* Responsive */
+@media (max-width: 1120px) {
+    .compromisos-grid,
+    .ejes-grid-alineados {
+        grid-template-columns: 1fr;
+    }
+
+    .banner-accion-publicidad {
+        position: static;
+        transform: none;
+        margin-top: 0.6rem;
+    }
+
+    .banner-contenido {
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 820px) {
+    .banner-contenido {
+        flex-direction: column;
+        text-align: center;
+        gap: 1.1rem;
+    }
+
+    .banner-logo {
+        width: 120px;
+        height: 134px;
+    }
+
+    .banner-accion-publicidad {
+        justify-content: center;
+        margin-top: 0.25rem;
+    }
+
+    .btn-ver-publicidad {
+        padding: 0.7rem 1.4rem;
+        font-size: 0.8rem;
+    }
+
+    .tabla-cronograma thead {
+        display: none;
+    }
+
+    .tabla-cronograma tr {
+        display: block;
+        border-bottom: 2px solid #cbd5e1;
+        padding: 0.9rem 1rem;
+    }
+
+    .tabla-cronograma td {
+        display: block;
+        border: none;
+        padding: 0.5rem 0;
+        line-height: 1.55;
+    }
+
+    .tabla-cronograma td::before {
+        content: attr(data-label) ": ";
+        font-weight: 800;
+        color: var(--verde-policial);
+    }
+}
+
+@media (max-width: 640px) {
+    .bloque-unico-propuesta {
+        padding: 1.35rem 1.1rem;
+    }
+
+    .propuesta-cita-final {
+        font-size: 1.25rem;
+    }
+
+    .modal-publicidad-overlay {
+        padding: 0.65rem;
+    }
+
+    .modal-publicidad-caja {
+        max-height: 92dvh;
+        border-radius: 14px;
+    }
+
+    .modal-publicidad-cabecera {
+        padding: 0.7rem 0.9rem;
+    }
+
+    .modal-publicidad-cuerpo {
+        padding: 0.5rem;
+    }
+
+    .modal-publicidad-img {
+        max-height: calc(92dvh - 70px);
+    }
+}

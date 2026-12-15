@@ -6,9 +6,14 @@
     --verde-policial-oscuro: #072416;
     --verde-bloque: #0c3320;
     --verde-bloque-oscuro: #082416;
+    --verde-fosforescente: #29ed22;
+    --guinda: #a61c3c;
+    --guinda-oscuro: #82132d;
     --oro: #f4c430;
     --dorado-borde: #d4a72c;
     --dorado-claro: #f5d77f;
+    --mostaza-claro: #FFDB58;
+    --mostaza-cronograma: #E4D582;
     --blanco: #ffffff;
     --fondo: #f4f6f8;
     --superficie: #ffffff;
@@ -22,7 +27,6 @@
     box-sizing: border-box;
     margin: 0;
     padding: 0;
-    font-style: normal;
 }
 
 html {
@@ -146,7 +150,6 @@ body {
     box-shadow: var(--sombra-hover);
 }
 
-/* Foto grande arriba */
 .card-hero-foto {
     position: relative;
     height: 320px;
@@ -164,7 +167,6 @@ body {
     display: block;
 }
 
-/* Barra verde policial a todo el ancho, pegada justo debajo de la foto */
 .barra-lista {
     width: 100%;
     background: linear-gradient(90deg, var(--verde-policial-oscuro) 0%, var(--verde-policial) 50%, var(--verde-policial-oscuro) 100%);
@@ -185,7 +187,6 @@ body {
     line-height: 1;
 }
 
-/* Un solo bloque verde sobrio con distribución equilibrada hasta el final */
 .bloque-unico-nomina {
     margin: 1.15rem 1.25rem 1.35rem;
     background: linear-gradient(180deg, var(--verde-bloque) 0%, var(--verde-bloque-oscuro) 100%);
@@ -283,7 +284,406 @@ body {
     line-height: 1.3;
 }
 
-/* Footer */
+.btn-propuesta {
+    margin-top: 1rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 0.72rem 1rem;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--dorado-claro) 0%, var(--oro) 55%, var(--dorado-borde) 100%);
+    color: var(--banner-oscuro);
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+    transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-propuesta:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.04);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.32);
+}
+
+.btn-propuesta:active {
+    transform: translateY(0);
+}
+
+.btn-retorno {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.78rem 1.6rem;
+    border-radius: 10px;
+    background-color: var(--guinda);
+    color: var(--blanco);
+    border: 1px solid var(--guinda-oscuro);
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.btn-retorno:hover {
+    transform: translateY(-2px);
+    background-color: var(--guinda-oscuro);
+}
+
+/* Página de propuesta Lista 01 */
+.propuesta-main {
+    flex: 1;
+    max-width: 1320px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 2.2rem 1.5rem 3.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.encabezado-propuesta-lista {
+    width: 100%;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+}
+
+.titulo-lista-01 {
+    font-size: clamp(2.5rem, 5vw, 3.8rem);
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--guinda);
+    line-height: 1;
+    text-align: center;
+}
+
+.lema-lista-01 {
+    margin-top: 0.05rem;
+    font-size: clamp(0.84rem, 1.25vw, 0.98rem);
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--verde-policial);
+    line-height: 1.1;
+    text-align: center;
+}
+
+.texto-intro-calibri {
+    width: 100%;
+    max-width: 920px;
+    margin: 0.48rem auto 0;
+    text-align: center;
+    font-family: Calibri, 'Candara', 'Segoe UI', sans-serif;
+    font-style: italic;
+    font-size: 1.06rem;
+    line-height: 1.35;
+    color: var(--tinta);
+    background: none;
+    border: none;
+    padding: 0;
+    box-shadow: none;
+}
+
+.bloque-unico-propuesta {
+    background-color: var(--superficie);
+    border: 1px solid var(--borde);
+    border-radius: 22px;
+    padding: 1.85rem;
+    box-shadow: var(--sombra);
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+/* Nuestros Tres Compromisos de Gestión (#d6c788) */
+.bloque-tres-compromisos {
+    background-color: #d6c788;
+    border: none;
+    border-radius: 0;
+}
+
+.seccion-plan-estrategico {
+    background-color: var(--mostaza-claro);
+    border: none;
+    border-radius: 0;
+    gap: 1.35rem;
+    padding: 2.1rem 1.85rem;
+}
+
+.plan-cuadros-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.35rem;
+    align-items: stretch;
+}
+
+.plan-cuadro-item {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    background-color: var(--blanco);
+    border: 1.5px solid rgba(212, 167, 44, 0.72);
+    padding: 0.5rem;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.plan-cuadro-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+/* Ejes Estratégicos de Gestión (#E4D582) */
+.seccion-cronograma {
+    margin-top: -2rem;
+    background-color: #E4D582;
+    border: none;
+    border-radius: 0;
+    gap: 1.4rem;
+    padding: 2.2rem 1.85rem;
+}
+
+.encabezado-seccion-centrado {
+    width: 100%;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+}
+
+.bloque-kicker {
+    text-align: center;
+    font-size: clamp(0.84rem, 1.25vw, 0.98rem);
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--verde-policial);
+    line-height: 1.1;
+}
+
+.bloque-titulo-principal {
+    margin-top: 0.18rem;
+    text-align: center;
+    font-size: clamp(1.45rem, 2.5vw, 1.95rem);
+    font-weight: 800;
+    color: var(--verde-policial);
+    line-height: 1.2;
+}
+
+.bloque-descripcion {
+    width: 100%;
+    max-width: 920px;
+    margin: 0.48rem auto 0;
+    text-align: center;
+    font-family: Calibri, 'Candara', 'Segoe UI', sans-serif;
+    font-style: italic;
+    font-size: 1.06rem;
+    line-height: 1.35;
+    color: var(--tinta);
+}
+
+.compromisos-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+}
+
+.compromiso-card {
+    background-color: var(--superficie);
+    border: 1px solid var(--borde);
+    border-top: 4px solid var(--dorado-borde);
+    border-radius: 16px;
+    padding: 1.35rem;
+}
+
+.compromiso-num {
+    display: block;
+    font-size: clamp(2rem, 3.2vw, 2.6rem);
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    color: var(--guinda);
+    line-height: 1.05;
+    margin-bottom: 0.45rem;
+}
+
+.compromiso-card h3 {
+    font-size: 1.14rem;
+    font-weight: 800;
+    color: var(--verde-policial);
+    margin-bottom: 0.45rem;
+}
+
+.compromiso-card p {
+    font-size: 0.94rem;
+    color: #374151;
+    line-height: 1.55;
+}
+
+/* Tres ejes al costado y alineados en un solo bloque verde redondeado cada uno */
+.ejes-grid-alineados {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.35rem;
+    align-items: stretch;
+    margin-top: 0.35rem;
+}
+
+.eje-bloque-verde {
+    background: linear-gradient(180deg, var(--verde-bloque) 0%, var(--verde-bloque-oscuro) 100%);
+    border: 1.5px solid rgba(212, 167, 44, 0.72);
+    border-radius: 22px;
+    padding: 1.5rem 1.4rem;
+    color: var(--blanco);
+    display: flex;
+    flex-direction: column;
+    box-shadow: inset 0 0 0 1px rgba(245, 215, 127, 0.14);
+}
+
+.eje-encabezado-centrado {
+    text-align: center;
+    margin-bottom: 0.85rem;
+}
+
+.eje-codigo {
+    display: block;
+    font-size: clamp(1.95rem, 2.7vw, 2.45rem);
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--blanco);
+    line-height: 1.1;
+    margin-bottom: 0.55rem;
+    text-align: center;
+}
+
+.eje-bloque-verde h3 {
+    font-size: 1.08rem;
+    font-weight: 800;
+    line-height: 1.45;
+    color: var(--verde-fosforescente);
+    text-align: center;
+}
+
+.eje-objetivo {
+    font-size: 0.92rem;
+    font-style: italic;
+    line-height: 1.65;
+    color: var(--blanco);
+    margin-bottom: 0.95rem;
+}
+
+.eje-lista {
+    list-style: disc;
+    padding-left: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    font-size: 0.85rem;
+    color: var(--blanco);
+    line-height: 1.65;
+    flex: 1;
+}
+
+.eje-lista li {
+    padding-left: 0.25rem;
+}
+
+.tabla-wrap {
+    border: 1px solid #cbd5e1;
+    border-radius: 0;
+    overflow: hidden;
+    background-color: var(--blanco);
+}
+
+.tabla-cronograma {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.tabla-cronograma thead {
+    background: linear-gradient(90deg, var(--verde-policial-oscuro) 0%, var(--verde-policial) 50%, var(--verde-policial-oscuro) 100%);
+    color: var(--blanco);
+}
+
+.tabla-cronograma th {
+    padding: 0.95rem 1.15rem;
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--dorado-claro);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    line-height: 1.35;
+}
+
+.tabla-cronograma td {
+    padding: 0.95rem 1.15rem;
+    font-size: 0.93rem;
+    color: var(--tinta);
+    border: 1px solid #cbd5e1;
+    vertical-align: top;
+    line-height: 1.5;
+}
+
+.tabla-cronograma tbody tr:nth-child(even) {
+    background-color: #f8fafc;
+}
+
+.tabla-cronograma tbody tr:hover {
+    background-color: rgba(255, 219, 88, 0.16);
+}
+
+/* Cierre sin fondo verde */
+.propuesta-cierre-sin-fondo {
+    padding: 0.2rem 1rem 0.5rem;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.55rem;
+}
+
+.propuesta-cita-final {
+    max-width: 980px;
+    font-family: Calibri, 'Candara', 'Segoe UI', sans-serif;
+    font-style: italic;
+    font-size: 1.48rem;
+    font-weight: 700;
+    line-height: 1.32;
+    color: var(--verde-policial);
+}
+
+.propuesta-arenga {
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: var(--verde-policial);
+    line-height: 1.45;
+}
+
+.propuesta-barra-inferior {
+    margin-top: 0.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
 .footer {
     background-color: var(--banner-oscuro);
     color: rgba(255, 255, 255, 0.78);
@@ -312,6 +712,40 @@ body {
         grid-template-columns: 1fr;
         max-width: 660px;
     }
+
+    .compromisos-grid,
+    .ejes-grid-alineados {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 820px) {
+    .plan-cuadros-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .tabla-cronograma thead {
+        display: none;
+    }
+
+    .tabla-cronograma tr {
+        display: block;
+        border-bottom: 2px solid #cbd5e1;
+        padding: 0.9rem 1rem;
+    }
+
+    .tabla-cronograma td {
+        display: block;
+        border: none;
+        padding: 0.5rem 0;
+        line-height: 1.55;
+    }
+
+    .tabla-cronograma td::before {
+        content: attr(data-label) ": ";
+        font-weight: 800;
+        color: var(--verde-policial);
+    }
 }
 
 @media (max-width: 640px) {
@@ -324,5 +758,13 @@ body {
     .banner-logo {
         width: 120px;
         height: 134px;
+    }
+
+    .bloque-unico-propuesta {
+        padding: 1.35rem 1.1rem;
+    }
+
+    .propuesta-cita-final {
+        font-size: 1.25rem;
     }
 }
